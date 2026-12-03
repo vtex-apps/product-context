@@ -74,9 +74,9 @@ export type Item = {
   name: string
   nameComplete: string
   referenceId: Array<{ Key: string; Value: string }>
-  sellers: Seller[]
+  sellers: Seller[] | null
   unitMultiplier: number
-  variations: Array<{ name: string; values: string[] }>
+  variations: Array<{ name: string; values: string[] }> | null
   videos: Array<{ videoUrl: string }>
   attributes?: SkuNonStructuredAttribute[]
 }

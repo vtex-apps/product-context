@@ -99,6 +99,8 @@ describe('getSelectedItem', () => {
       sellers: [{ commertialOffer: { AvailableQuantity: 0 } }],
     } as any)
 
+  const noSellers = (itemId: string) => ({ itemId, sellers: null } as any)
+
   const items = [soldOut('1'), available('2'), available('3')]
 
   it('resolves by skuId when there is one', () => {
@@ -131,5 +133,17 @@ describe('getSelectedItem', () => {
     const noneAvailable = [soldOut('1'), soldOut('2')]
 
     expect(getSelectedItem(undefined, noneAvailable)?.itemId).toBe('1')
+  })
+
+  it('does not throw on an item with null sellers and returns it', () => {
+    const result = getSelectedItem(undefined, [noSellers('1')])
+
+    expect(result?.itemId).toBe('1')
+  })
+
+  it('treats an item with null sellers as unavailable', () => {
+    const result = getSelectedItem(undefined, [noSellers('1'), available('2')])
+
+    expect(result?.itemId).toBe('2')
   })
 })
