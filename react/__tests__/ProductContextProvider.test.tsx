@@ -133,6 +133,14 @@ describe('ProductContextProvider component', () => {
     getProductSlug(newProduct)
   })
 
+  it('should render an item with null sellers without throwing', () => {
+    const item = { ...getItem('no sellers'), sellers: null } as any
+    const product = getProduct({ items: [item] })
+    const { getSelectedItemId } = renderComponent({ product } as any)
+
+    getSelectedItemId(item)
+  })
+
   it('should select first item with available quantity', async () => {
     const noQuantity = getItem('no quantity', 90, 0)
     const itemWithQuantity = getItem('Item with quantity', 90, 10)
