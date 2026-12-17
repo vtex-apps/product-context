@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.2] - 2026-12-17
+
 ### Fixed
 
 - Items returned with `sellers: null` (or `variations: null`) no longer crash the product context and leave the PDP blank; such items are treated as unavailable.
